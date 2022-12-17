@@ -84,14 +84,14 @@ Copy the key.
 }
 ```
 
-## 5. Check the RTT
+## 5. Calculate window size
 
 ```bash
 # server side
 sudo ./kcptun-libev -c server.json
 # client side
 sudo ./kcptun-libev -c client.json -v -v
-# wait up to 1 minute and check the RTT value in logs
+# wait up to 1 minute to read the RTT value in logs
 ```
 
 ```
@@ -108,4 +108,13 @@ kcp.mtu := 1400 bytes
 
 kcp.*wnd = 6 * 1048576 / 1400 * 0.140
          = 629
+```
+
+## 6. Start the service
+
+```bash
+# server side
+sudo ./kcptun-libev -c server.json
+# client side
+sudo ./kcptun-libev -c client.json
 ```
