@@ -84,7 +84,7 @@ Copy the key.
 }
 ```
 
-## 5. Calculate window size
+## 5. Calculate the window size
 
 ```bash
 # server side
