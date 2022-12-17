@@ -17,7 +17,7 @@ sudo nano /etc/sqm/eth0.iface.conf
 sudo systemctl enable sqm@eth0
 sudo systemctl start sqm@eth0
 
-# check if ok
+# check status
 sudo systemctl status sqm@eth0
 ```
 
