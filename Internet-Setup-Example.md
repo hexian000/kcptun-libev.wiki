@@ -9,8 +9,8 @@ ip a
 # assuming the name is "eth0"
 sudo cp /etc/sqm/default.conf /etc/sqm/eth0.iface.conf
 sudo nano /etc/sqm/eth0.iface.conf
-# assuming 50 Mbps uplink
-# UPLINK=50000
+# assuming 20 Mbps uplink
+# UPLINK=20000
 # DOWNLINK=0
 
 # assuming systemd
@@ -65,8 +65,8 @@ Copy the key.
     "kcp_connect": "203.0.113.1:10080",
     "kcp": {
         "mtu": 1400,
-        "sndwnd": 629,
-        "rcvwnd": 629,
+        "sndwnd": 256,
+        "rcvwnd": 256,
         "nodelay": 1,
         "interval": 50,
         "resend": 0,
@@ -95,20 +95,19 @@ sudo ./kcptun-libev -c client.json -v -v
 ```
 
 ```
-expected rx bandwidth = kcp.rcvwnd * kcp.mtu / RTT
-expected tx bandwidth = kcp.sndwnd * kcp.mtu / RTT
+rx bandwidth = kcp.rcvwnd * kcp.mtu / RTT
+tx bandwidth = kcp.sndwnd * kcp.mtu / RTT
 ```
 
 For example:
 
 ```
-expected bandwidth := 6 MiB/s
 RTT := 140 ms
 kcp.mtu := 1400 bytes
-
-kcp.*wnd = 6 * 1048576 / 1400 * 0.140
-         = 629
+bandwidth ~= 2.4 MiB/s
 ```
+
+Hint: Smaller bandwidth usually results in more stable service latency.
 
 ## 6. Start the service
 
