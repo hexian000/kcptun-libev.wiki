@@ -38,8 +38,8 @@ Copy the key.
     "http_listen": "127.0.1.1:8081",
     "kcp": {
         "mtu": 1400,
-        "sndwnd": 629,
-        "rcvwnd": 629,
+        "sndwnd": 256,
+        "rcvwnd": 256,
         "nodelay": 1,
         "interval": 50,
         "resend": 0,
