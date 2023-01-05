@@ -38,8 +38,8 @@ Copy the key.
     "http_listen": "127.0.1.1:8081",
     "kcp": {
         "mtu": 1400,
-        "sndwnd": 256,
-        "rcvwnd": 256,
+        "sndwnd": 1024,
+        "rcvwnd": 1024,
         "nodelay": 1,
         "interval": 50,
         "resend": 0,
@@ -65,8 +65,8 @@ Copy the key.
     "kcp_connect": "203.0.113.1:10080",
     "kcp": {
         "mtu": 1400,
-        "sndwnd": 256,
-        "rcvwnd": 256,
+        "sndwnd": 1024,
+        "rcvwnd": 1024,
         "nodelay": 1,
         "interval": 50,
         "resend": 0,
@@ -102,9 +102,10 @@ tx bandwidth = kcp.sndwnd * kcp.mtu / RTT
 For example:
 
 ```
-RTT := 140 ms
+kcp.*wnd := 1024 packets
 kcp.mtu := 1400 bytes
-bandwidth ~= 2.4 MiB/s
+RTT = 170 ms
+max bandwidth ~= 8.0 MiB/s
 ```
 
 Hint: Smaller bandwidth usually results in more stable service latency.
