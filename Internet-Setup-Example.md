@@ -9,8 +9,8 @@ ip a
 # assuming the name is "eth0"
 sudo cp /etc/sqm/default.conf /etc/sqm/eth0.iface.conf
 sudo nano /etc/sqm/eth0.iface.conf
-# assuming 20 Mbps uplink
-# UPLINK=20000
+# assuming 50 Mbps uplink
+# UPLINK=50000
 # DOWNLINK=0
 
 # assuming systemd
