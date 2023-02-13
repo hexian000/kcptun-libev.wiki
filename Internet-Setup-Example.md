@@ -1,4 +1,4 @@
-## 1. Setup SQM
+## 1. Setup SQM (server-side)
 
 ```bash
 git clone https://github.com/tohojo/sqm-scripts
