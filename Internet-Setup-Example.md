@@ -40,7 +40,7 @@ Copy the key.
         "mtu": 1400,
         "sndwnd": 1024,
         "rcvwnd": 1024,
-        "nodelay": 1,
+        "nodelay": 2,
         "interval": 50,
         "resend": 0,
         "nc": 1
@@ -67,7 +67,7 @@ Copy the key.
         "mtu": 1400,
         "sndwnd": 1024,
         "rcvwnd": 1024,
-        "nodelay": 1,
+        "nodelay": 2,
         "interval": 50,
         "resend": 0,
         "nc": 1
